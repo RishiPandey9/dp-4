@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Articles | Editorial Engineering</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#ddc0b8",
+              "on-surface-variant": "#56423c",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-container": "#f5fff6",
+              "inverse-primary": "#ffb59e",
+              "on-secondary-fixed": "#231a08",
+              "on-primary-container": "#fffbff",
+              "inverse-on-surface": "#f3f0eb",
+              "error-container": "#ffdad6",
+              "surface": "#fcf9f4",
+              "surface-container-high": "#ebe8e3",
+              "surface-variant": "#e5e2dd",
+              "on-background": "#1c1c19",
+              "tertiary": "#476253",
+              "on-primary": "#ffffff",
+              "secondary-fixed-dim": "#d5c5a8",
+              "on-primary-fixed": "#3a0b00",
+              "on-tertiary": "#ffffff",
+              "secondary": "#695d46",
+              "on-tertiary-fixed": "#062014",
+              "tertiary-fixed-dim": "#b0cdbb",
+              "primary-fixed": "#ffdbd0",
+              "outline": "#8a726b",
+              "on-primary-fixed-variant": "#802909",
+              "surface-container-highest": "#e5e2dd",
+              "surface-container-low": "#f6f3ee",
+              "error": "#ba1a1a",
+              "secondary-container": "#efdec0",
+              "background": "#fcf9f4",
+              "tertiary-container": "#5f7b6b",
+              "surface-bright": "#fcf9f4",
+              "tertiary-fixed": "#ccead6",
+              "on-surface": "#1c1c19",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#ffb59e",
+              "inverse-surface": "#31302d",
+              "primary": "#9d3e1d",
+              "surface-dim": "#dcdad5",
+              "secondary-fixed": "#f2e0c3",
+              "on-tertiary-fixed-variant": "#324c3e",
+              "surface-container": "#f0ede8",
+              "on-secondary-container": "#6d614a",
+              "surface-tint": "#a0401f",
+              "on-secondary-fixed-variant": "#504530",
+              "primary-container": "#bd5533"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf9f4;
+            color: #1c1c19;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="bg-[#fcf9f4] dark:bg-[#1c1c19] sticky top-0 z-50">
+<nav class="flex justify-between items-center px-8 py-4 w-full max-w-[1440px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-extrabold text-[#1c1c19] dark:text-[#fcf9f4] tracking-tighter font-['Manrope']">Editorial Engineering</span>
+<div class="hidden md:flex items-center gap-8 font-['Manrope'] font-bold tracking-tight">
+<a class="text-[#9d3e1d] dark:text-[#ffdbd0] border-b-2 border-[#9d3e1d] pb-1" href="listing.html">Articles</a>
+<a class="text-[#8a726b] dark:text-[#e5e2dd] hover:text-[#1c1c19] dark:hover:text-[#ffffff] transition-colors duration-200" href="home.html">Home</a>
+<a class="text-[#8a726b] dark:text-[#e5e2dd] hover:text-[#1c1c19] dark:hover:text-[#ffffff] transition-colors duration-200" href="post.html">Post</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-lg group focus-within:ring-1 focus-within:ring-primary/30 transition-all">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body placeholder:text-outline w-48" placeholder="Search archive..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#f6f3ee] dark:hover:bg-[#2a2a26] transition-colors duration-200 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#f6f3ee] dark:hover:bg-[#2a2a26] transition-colors duration-200 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">history</span>
+</button>
+<img alt="User profile photo" class="w-10 h-10 rounded-full object-cover border border-outline-variant/20" data-alt="Close up portrait of a professional male architect with warm lighting and a neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5WFsEfWMMojQGO7qmMx6pR87P9PvqmpIQPdvY4fSH440cm2ftRjwGiPSqurYjWNOkh3vceArFzUxpQZHImD84LlvjPYHh7Q18yBfoEg5te1wrzPDGFKlpW544RaHQKLDsm2zFyCsbkeei-gKQ4VtOSmacgRJHf0mgKJFSnQU0oZvmmJYmJ-O02UwQuP6QZZBPzY2R-ZhT9TVJeZWEkz4HOzHBXRkDZLA0Grqr06t4WQToi_xz31R3ZefiSRJvhhKPN0gOH7bYnbd2"/>
+</div>
+</div>
+</nav>
+</header>
+<main class="max-w-[1440px] mx-auto px-8 py-12">
+<!-- Hero Section & Filters -->
+<section class="mb-16">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+<div class="max-w-2xl">
+<span class="text-primary font-bold uppercase tracking-widest text-xs mb-4 block">The Repository</span>
+<h1 class="text-6xl font-headline font-extrabold tracking-tighter mb-6 leading-[0.9]">Insights for the <br/> Analog Architect.</h1>
+<p class="text-on-surface-variant font-body text-lg leading-relaxed max-w-lg">
+                        Exploring the intersection of structural integrity, developer experience, and the tactile nature of digital craftsmanship.
+                    </p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label font-semibold text-sm hover:opacity-90 transition-opacity">
+                        All Records
+                    </button>
+<button class="px-5 py-2.5 bg-secondary-container text-on-secondary-container rounded-lg font-label font-semibold text-sm hover:bg-surface-container-high transition-colors">
+                        Drafting
+                    </button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant rounded-lg font-label font-semibold text-sm hover:bg-surface-container-high transition-colors">
+                        Infrastructure
+                    </button>
+<button class="px-5 py-2.5 bg-surface-container-low text-on-surface-variant rounded-lg font-label font-semibold text-sm hover:bg-surface-container-high transition-colors">
+                        Philosophy
+                    </button>
+<div class="h-10 w-px bg-outline-variant/30 mx-2"></div>
+<button class="p-2.5 bg-surface-container-low text-on-surface-variant rounded-lg">
+<span class="material-symbols-outlined text-sm">grid_view</span>
+</button>
+<button class="p-2.5 bg-transparent text-outline rounded-lg">
+<span class="material-symbols-outlined text-sm">view_list</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Featured & Bento Grid Layout -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-24">
+<!-- Primary Featured Card -->
+<div class="md:col-span-8 group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl aspect-[16/9] mb-6">
+<img alt="Architectural office space" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern architectural studio with large windows, warm wooden desks, drafting tools, and soft morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe2SFTP8gWgSCpZ8wQK-VvJg8cffXZ5_vbkbdyph-JuNOtcAk5YnPlQ2jyC-g_wDdALPmhj0UjaIzPsvchAdC-o4Yny5LCz-v6MODtg5P81DVqJXjS9DAryuOiLOZkf1bl6qDekCghqMSjsuBFi8W9lza5YeB8lms4OcUvDQtZPQYQlBqhu2OpAkREouGzr5bcefLNZoLC16x53MZKz90AS69j-_Np3QLfnJPUBiG9w7sB5vaAP5W6UVO6VzJZFR1sxdX1bF49gTRY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/60 to-transparent flex flex-col justify-end p-8">
+<span class="text-primary-fixed font-label text-xs font-bold uppercase tracking-widest mb-2">Editor's Choice</span>
+<h2 class="text-white text-4xl font-headline font-bold leading-tight mb-4">The Case for Slow Engineering in a Fast World</h2>
+</div>
+</div>
+<div class="flex items-center gap-6 text-sm text-on-surface-variant font-label">
+<div class="flex items-center gap-2">
+<img alt="Author" class="w-6 h-6 rounded-full grayscale" data-alt="Professional headshot of a developer in a warm, minimalist office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLxu6JmKB8g4vUNRWGuS_MDIWwniVS3V_wvbBtIL7fcXn1i8jEjlBUJzFtjGyILaEwbb-ffxqjtReAt1M_4BJIT4RISrXwexSKXqGyx6vHrD_DWCdeVbvtpXrRLoi3oPgTrVH7hL83XteYZX8V1RL0ctw1aIZhebXNxGAG3MMQxL02MUshRk0SLqmrWsDr_WZVJ0HjmN9ROIdjSq6323Ae_BM4JacHCD2SVQulEoANLIaQIPFx63v_h63-hlgh7fu05SWnOocmVapc"/>
+<span class="font-semibold text-on-surface">Julian Vane</span>
+</div>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 12 min read</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter">Philosophy</span>
+</div>
+</div>
+<!-- Secondary Vertical Cards Column -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-low p-8 rounded-xl flex flex-col justify-between h-full border border-transparent hover:border-outline-variant/20 transition-all">
+<div>
+<span class="text-tertiary font-bold uppercase tracking-widest text-[10px] mb-4 block">New Dispatch</span>
+<h3 class="text-2xl font-headline font-bold leading-snug mb-4">Functional Blueprints: Designing for Longevity</h3>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed mb-6">How modular systems allow for the evolution of the codebase without structural collapse over decades.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-label text-outline">Oct 14, 2023</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<div class="bg-surface-container-highest p-8 rounded-xl flex flex-col justify-between h-full border border-transparent hover:border-outline-variant/20 transition-all">
+<div>
+<span class="text-primary font-bold uppercase tracking-widest text-[10px] mb-4 block">Tech Review</span>
+<h3 class="text-2xl font-headline font-bold leading-snug mb-4">The Tactile Terminal: Aesthetics of Utility</h3>
+<p class="text-on-surface-variant text-sm font-body leading-relaxed mb-6">Why our digital workspace needs to feel like a carpenter's workbench.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-label text-outline">Oct 09, 2023</span>
+<span class="material-symbols-outlined text-primary">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Standard Article Grid -->
+<section class="mb-24">
+<h2 class="text-xs font-bold uppercase tracking-[0.3em] text-outline mb-12 flex items-center gap-4">
+                Recent Archives <span class="h-px flex-1 bg-outline-variant/20"></span>
+</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12">
+<!-- Card 1 -->
+<article class="group">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-6 bg-surface-container-high">
+<img alt="Team collaboration" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale hover:grayscale-0" data-alt="Candid photo of developers discussing code around a large paper blueprint in a sunlit industrial loft" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-Pr-s8bO99Uv72_cwfOgbfAnurg7v0F3bYzMkEEjlTzQdINBgYr_xqUHxm8RVTFNhrAdDKIW2XzzEUOeZf4-8vsGBLIVY1SQmAz0xgzVh8ucbxmKkBtP2oQhYpLT7XwDUj1MIhgk7f0oRLyG5eCP85IPIxXMg8KxN7NPQJ9fYHDs0jqdPvKZnAXNqqH9mxJ2uuw2WIvOzrNqoJqKDmke-y0Bw7DpSdoVvvkEojT2fJnX_1MR4iXGdxuFgT2B7vGkN05c-lzS48ncW"/>
+</div>
+<span class="text-tertiary-container font-label text-[10px] font-bold uppercase tracking-widest mb-3 block">Engineering</span>
+<h3 class="text-2xl font-headline font-bold mb-4 group-hover:text-primary transition-colors">The Social Fabric of Code Reviews</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 line-clamp-3">Infrastructure isn't just machines; it's the invisible threads connecting developers during high-stakes deployments.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-[10px] font-bold">MK</div>
+<span class="text-xs font-bold">Mila Kovic</span>
+</div>
+<span class="text-[10px] text-outline uppercase font-bold">6 Min</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-6 bg-surface-container-high">
+<img alt="Code on screen" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale hover:grayscale-0" data-alt="Clean lines of code on a high-resolution display in a dimly lit, warm amber room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR0byUZRv0_lJA1FAws1vYxxzMGmO1oDrp-UMW9tiDy06c_7XMFzIHRgarSb6hd2Iuv8EePioPF65MuK7ZvxJj5fLIH0vXkzanSMc00ivnuBk-JctT3L-bGgik07ZHqCEjQD5-QIQz0sXw-Hnr6bwaGWqO84jU-h82QimA85n2O6r53k2hyiEw5-QtcgBS1R9joWVosXxXuAEKqmDlvZ36mWxZ2rxGWL8CwPeFpxg2uNNMzVttneT3iyw6fRVgfgGbdctvnfgiyvka"/>
+</div>
+<span class="text-primary-container font-label text-[10px] font-bold uppercase tracking-widest mb-3 block">Tooling</span>
+<h3 class="text-2xl font-headline font-bold mb-4 group-hover:text-primary transition-colors">Evolving Beyond the Monochrome IDE</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 line-clamp-3">Why syntax highlighting is moving toward semantic importance rather than just lexical categories.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold text-on-primary-fixed">ER</div>
+<span class="text-xs font-bold">Erik Ross</span>
+</div>
+<span class="text-[10px] text-outline uppercase font-bold">8 Min</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-6 bg-surface-container-high">
+<img alt="Data visualization" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 grayscale hover:grayscale-0" data-alt="Abstract golden particles swirling in a dark space, representing complex data flows in an elegant way" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEM2XGpSNvpBBVGA-klPrTSjedRD9d103JUYxIoe0JwWfN0ckjCwyKMxvLHrx5_9FrcLR5vYS5z_J0Mf3YJxivGm4tjt05n7iz5Gh2Emd3vdfapU40dz-pZqmxAaVtk8pgCrPNotUgD5Wb7U29P3WjwZU8wUOdNNb09qgH4EwnGvRjvdsyCp7agPRoHHVFJpxy0APk3MnR0aXwbrbkd3MO8CZXctk1ERAxm9RS77CkFjr3z16vne94G9xaJPXURLviq-x1XK8gPgh0"/>
+</div>
+<span class="text-tertiary font-label text-[10px] font-bold uppercase tracking-widest mb-3 block">Architecture</span>
+<h3 class="text-2xl font-headline font-bold mb-4 group-hover:text-primary transition-colors">Distributed Monoliths &amp; Other Myths</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 line-clamp-3">A pragmatic look at the costs of microservices and when to pull back into the warmth of the single deployment.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold">SA</div>
+<span class="text-xs font-bold">Sara Alavi</span>
+</div>
+<span class="text-[10px] text-outline uppercase font-bold">15 Min</span>
+</div>
+</article>
+</div>
+<div class="mt-16 flex justify-center">
+<button class="px-8 py-4 border border-outline-variant hover:bg-surface-container-low transition-colors rounded-lg font-headline font-bold flex items-center gap-3">
+                    View Complete Archive
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</section>
+<!-- Newsletter / Manifesto CTA -->
+<section class="bg-[#f6f3ee] dark:bg-[#151512] rounded-3xl p-12 md:p-24 flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-tertiary/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+<span class="text-primary font-bold uppercase tracking-[0.4em] text-[10px] mb-8">Weekly Dispatch</span>
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight mb-8 max-w-2xl">Refined engineering insights, <br/> delivered to your station.</h2>
+<p class="text-on-surface-variant font-body text-lg mb-12 max-w-xl leading-relaxed">Join 15,000+ analog architects who prefer depth over noise. No spam, just pure structural wisdom.</p>
+<form class="flex flex-col md:flex-row gap-4 w-full max-w-md">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant/30 px-6 py-4 rounded-xl focus:ring-primary/20 focus:border-primary text-on-surface font-body outline-none" placeholder="station@example.com" type="email"/>
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-headline font-bold hover:bg-primary-container transition-all active:scale-95 shadow-lg shadow-primary/10" type="submit">Subscribe</button>
+</form>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#f6f3ee] dark:bg-[#151512]">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-[1440px] mx-auto gap-6 py-12 px-8 border-t border-[#ddc0b8]/15">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-['Manrope'] font-bold text-[#1c1c19] dark:text-[#fcf9f4]">Editorial Engineering</span>
+<p class="font-['Inter'] text-sm tracking-wide text-on-surface-variant/80">© 2024 Editorial Engineering. Built for the Analog Architect.</p>
+</div>
+<div class="flex items-center gap-8 font-['Inter'] text-sm tracking-wide">
+<a class="text-[#476253] dark:text-[#ccead6] hover:text-[#9d3e1d] hover:underline transition-all" href="#">Documentation</a>
+<a class="text-[#476253] dark:text-[#ccead6] hover:text-[#9d3e1d] hover:underline transition-all" href="#">Changelog</a>
+<a class="text-[#476253] dark:text-[#ccead6] hover:text-[#9d3e1d] hover:underline transition-all" href="#">Privacy</a>
+<a class="text-[#476253] dark:text-[#ccead6] hover:text-[#9d3e1d] hover:underline transition-all" href="#">Support</a>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-xl">share</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-xl">rss_feed</span>
+</button>
+</div>
+</div>
+</footer>
+</body></html>

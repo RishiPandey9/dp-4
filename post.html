@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial Engineering | Crafting Digital Architecture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#ddc0b8",
+              "on-surface-variant": "#56423c",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-container": "#f5fff6",
+              "inverse-primary": "#ffb59e",
+              "on-secondary-fixed": "#231a08",
+              "on-primary-container": "#fffbff",
+              "inverse-on-surface": "#f3f0eb",
+              "error-container": "#ffdad6",
+              "surface": "#fcf9f4",
+              "surface-container-high": "#ebe8e3",
+              "surface-variant": "#e5e2dd",
+              "on-background": "#1c1c19",
+              "tertiary": "#476253",
+              "on-primary": "#ffffff",
+              "secondary-fixed-dim": "#d5c5a8",
+              "on-primary-fixed": "#3a0b00",
+              "on-tertiary": "#ffffff",
+              "secondary": "#695d46",
+              "on-tertiary-fixed": "#062014",
+              "tertiary-fixed-dim": "#b0cdbb",
+              "primary-fixed": "#ffdbd0",
+              "outline": "#8a726b",
+              "on-primary-fixed-variant": "#802909",
+              "surface-container-highest": "#e5e2dd",
+              "surface-container-low": "#f6f3ee",
+              "error": "#ba1a1a",
+              "secondary-container": "#efdec0",
+              "background": "#fcf9f4",
+              "tertiary-container": "#5f7b6b",
+              "surface-bright": "#fcf9f4",
+              "tertiary-fixed": "#ccead6",
+              "on-surface": "#1c1c19",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#ffb59e",
+              "inverse-surface": "#31302d",
+              "primary": "#9d3e1d",
+              "surface-dim": "#dcdad5",
+              "secondary-fixed": "#f2e0c3",
+              "on-tertiary-fixed-variant": "#324c3e",
+              "surface-container": "#f0ede8",
+              "on-secondary-container": "#6d614a",
+              "surface-tint": "#a0401f",
+              "on-secondary-fixed-variant": "#504530",
+              "primary-container": "#bd5533"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(252, 249, 244, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .reading-progress {
+            width: 35%; /* Simulated progress */
+        }
+        .code-syntax-keyword { color: #9d3e1d; }
+        .code-syntax-comment { color: #476253; }
+        .code-syntax-string { color: #695d46; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface transition-colors duration-300">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-[#fcf9f4] dark:bg-[#1c1c19]">
+<div class="flex justify-between items-center px-8 py-4 w-full max-w-[1440px] mx-auto">
+<div class="text-2xl font-extrabold text-[#1c1c19] dark:text-[#fcf9f4] tracking-tighter font-['Manrope']">
+                Editorial Engineering
+            </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-['Manrope'] font-bold tracking-tight text-[#9d3e1d] dark:text-[#ffdbd0] border-b-2 border-[#9d3e1d] pb-1" href="listing.html">Articles</a>
+<a class="font-['Manrope'] font-bold tracking-tight text-[#8a726b] dark:text-[#e5e2dd] hover:text-[#1c1c19] dark:hover:text-[#ffffff] transition-colors duration-200" href="home.html">Home</a>
+<a class="font-['Manrope'] font-bold tracking-tight text-[#8a726b] dark:text-[#e5e2dd] hover:text-[#1c1c19] dark:hover:text-[#ffffff] transition-colors duration-200" href="post.html">Post</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#f6f3ee] dark:hover:bg-[#2a2a26] transition-colors duration-200 rounded-lg">
+<span class="material-symbols-outlined text-[#9d3e1d] dark:text-[#ffdbd0]">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#f6f3ee] dark:hover:bg-[#2a2a26] transition-colors duration-200 rounded-lg">
+<span class="material-symbols-outlined text-[#9d3e1d] dark:text-[#ffdbd0]">history</span>
+</button>
+<img alt="User profile photo" class="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="close-up portrait of a professional woman with glasses in a warm lit studio, editorial photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdBQKbo0-YA-FNmWkJ_3QU3f72mmkRcMoHxAbex5yqCE9Iac4gvOy9fUake9XiUmi2LiCKrOYQVkRXahq2NrGLXS2UsbsLKuZlQeSJofHtZjLM2RoXdANGK3caDBvVSYpE3rgxFeJ8YpmyoBQdHNj6qOcXrwAPHNuxxY5v84YAKQ_YMzepCSrpdXwddhA6zv3KLlhdsPNnWvWH4Q8mo0A-LIVu4tuzf616783H81MHSQy8gHITuWgBXCvauJRMGVR8-9u_olQyjFni"/>
+</div>
+</div>
+<!-- Reading Progress Bar -->
+<div class="h-[2px] w-full bg-surface-variant">
+<div class="h-full bg-primary reading-progress transition-all duration-300"></div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-8 py-12 lg:py-20 flex flex-col lg:flex-row gap-16">
+<!-- Left Sidebar: Table of Contents -->
+<aside class="hidden lg:block w-64 shrink-0">
+<div class="sticky top-32 space-y-8">
+<div>
+<h3 class="text-xs font-bold uppercase tracking-widest text-outline mb-4">Table of Contents</h3>
+<ul class="space-y-4 text-sm font-medium">
+<li><a class="text-primary border-l-2 border-primary pl-4 block" href="#intro">The Philosophy of Intent</a></li>
+<li><a class="text-on-surface-variant hover:text-primary pl-4 block transition-colors" href="#structural-integrity">Structural Integrity</a></li>
+<li><a class="text-on-surface-variant hover:text-primary pl-4 block transition-colors" href="#technical-layers">Technical Layers</a></li>
+<li><a class="text-on-surface-variant hover:text-primary pl-4 block transition-colors" href="#conclusion">The Architect's Conclusion</a></li>
+</ul>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl">
+<p class="text-xs leading-relaxed text-on-surface-variant mb-4">
+                        Enjoying the draft? Join our newsletter for weekly architectural insights.
+                    </p>
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg text-sm font-bold hover:bg-primary-container transition-all">
+                        Subscribe
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Article Content -->
+<article class="flex-1 max-w-3xl mx-auto lg:mx-0">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-xs font-semibold text-tertiary mb-8">
+<span>ARTICLES</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-on-surface-variant">THE ANALOG ARCHITECT</span>
+</nav>
+<h1 class="text-5xl lg:text-7xl font-extrabold tracking-tighter mb-8 leading-[1.1]">
+                The Philosophy of <span class="text-primary">Intentional</span> Systems.
+            </h1>
+<div class="flex items-center gap-6 mb-12 py-6 border-y border-outline-variant/15">
+<div class="flex items-center gap-3">
+<img alt="Author photo" class="w-10 h-10 rounded-full" data-alt="minimalist studio portrait of a man in a black turtleneck against a warm beige background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZBG3KFN4aDKFwJSpeycthI0qHOGURjZOv6t6hqf_EY9jWpUCKiywDJaZvyjwPLAo0CaU5NJRVCyJAQnK8yd9kQsnR1kC9eIT2wGt-LmlRjQgy8bHy3akyYew6Zj-iqkuCjYsxcqvltN-_DlIxBOstXP7xptaiYaNq2kd3AzzHnFcGLe1kWF_aBbuFirAsEb5PRPx1Rg_LyTW67eqRZ1iCT70wHL-uYwNYQNjy4tw-5GKM6LUB-JnWwmuyrZTtwJ04nKD6EAa9GfqQ"/>
+<div>
+<p class="text-sm font-bold">Julian Vane</p>
+<p class="text-xs text-on-surface-variant">Design Engineer</p>
+</div>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="text-xs text-on-surface-variant">
+<p class="font-bold">PUBLISHED</p>
+<p>Oct 24, 2024 • 12 min read</p>
+</div>
+</div>
+<section class="prose prose-stone max-w-none space-y-8 text-lg leading-relaxed text-on-surface-variant font-['Inter']">
+<p class="first-letter:text-7xl first-letter:font-extrabold first-letter:text-primary first-letter:mr-3 first-letter:float-left">
+                    Architecture is not merely the act of building; it is the art of organizing complexity into a coherent, human-centric form. In the digital realm, we often forget that our interfaces are the buildings our users live in. We focus on utility and speed, neglecting the emotional weight of space and light.
+                </p>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight pt-8" id="intro">The Philosophy of Intent</h2>
+<p>
+                    The "Analog Architect" mindset requires us to step back from the infinite canvas and impose constraints. Why does this button exist? Why is this container defined by a shadow rather than a line? 
+                </p>
+<div class="my-12 p-1 bg-surface-container-high rounded-xl overflow-hidden">
+<img alt="Minimalist architecture" class="w-full aspect-video object-cover rounded-lg" data-alt="low angle shot of modern concrete architecture with clean lines and a clear blue sky, warm morning sunlight creating sharp shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL3K5MdMXCAu8gDiPWwnSuOHklrwLtZjqmF8d2PkLO6stSCVkOvsddzUYZUirrlQSxTOmewOTalNPbJHlKoUe-ANQldd7EgEz1XxfofJQmmGdSUWowcMeoEY9iTvfJhdMPIRYXeFH9XYMh7xhxGmtCarMfYfdctAD9XAAE4m9EvwTwnDzB1Wq9bibLfFuYMVlKti2XNn19znLrOp23JqmPxIdMlj_N7gSYoYL9xeFHEnAaMFP72xxug9KA4T6UlwKuBhrcRUmZTuO3"/>
+<p class="text-xs text-center py-3 italic text-outline">Fig 1.1: The intersection of brutalist geometry and organic warmth.</p>
+</div>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight pt-8" id="structural-integrity">Structural Integrity</h2>
+<p>
+                    In our design system, we've replaced structural lines with tonal shifts. This isn't just an aesthetic choice; it's a cognitive one. By using <code class="px-2 py-0.5 bg-surface-container-highest rounded font-mono text-sm text-primary">surface-container-low</code> to define regions, we create a hierarchy that feels natural and unforced.
+                </p>
+<!-- Code Block Styled like IDE -->
+<div class="my-10 rounded-xl overflow-hidden bg-on-background shadow-2xl">
+<div class="flex items-center justify-between px-4 py-2 bg-[#2a2a26] border-b border-white/5">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary/40"></div>
+</div>
+<span class="text-[10px] font-mono text-surface-variant/50 tracking-widest uppercase">tailwind.config.js</span>
+</div>
+<pre class="p-6 font-mono text-sm leading-relaxed overflow-x-auto text-[#e5e2dd]"><code><span class="code-syntax-keyword">module</span>.exports = {
+  theme: {
+    extend: {
+      colors: {
+        <span class="code-syntax-comment">// The Signature Earth Palette</span>
+        primary: <span class="code-syntax-string">'#9d3e1d'</span>,
+        surface: <span class="code-syntax-string">'#fcf9f4'</span>,
+        tertiary: <span class="code-syntax-string">'#476253'</span>
+      },
+      spacing: {
+        <span class="code-syntax-keyword">editorial</span>: <span class="code-syntax-string">'4rem'</span>
+      }
+    }
+  }
+}</code></pre>
+</div>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight pt-8" id="technical-layers">Technical Layers</h2>
+<p>
+                    Consider the layering of a drawing. The base layer is the raw material; the secondary layer is the structure; the third is the detail. Our UI follows this same architectural logic:
+                </p>
+<ul class="list-disc pl-6 space-y-4 marker:text-primary">
+<li><strong>Base:</strong> The Surface Canvas (#fcf9f4)</li>
+<li><strong>Zone:</strong> Container Shifts (#f6f3ee)</li>
+<li><strong>Interactive:</strong> Elevated Sheets (#ffffff)</li>
+</ul>
+</section>
+<!-- Interaction Bar -->
+<div class="mt-16 py-8 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-6">
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-fixed text-on-primary-fixed rounded-full hover:bg-primary-container hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-sm font-bold">1.2k</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold tracking-widest uppercase rounded">Design Systems</span>
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold tracking-widest uppercase rounded">Philosophy</span>
+</div>
+</div>
+</article>
+<!-- Right: Social & Floating -->
+<aside class="hidden xl:block w-16">
+<div class="sticky top-32 flex flex-col gap-4">
+<button class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-surface-container-high text-outline hover:text-primary transition-all">
+<span class="material-symbols-outlined">thumb_up</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-surface-container-high text-outline hover:text-primary transition-all">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-surface-container-high text-outline hover:text-primary transition-all">
+<span class="material-symbols-outlined">ios_share</span>
+</button>
+</div>
+</aside>
+</main>
+<!-- Related Posts: Bento Grid Style -->
+<section class="bg-surface-container-low py-20 px-8">
+<div class="max-w-[1440px] mx-auto">
+<h2 class="text-4xl font-extrabold tracking-tighter mb-12">Continue the <span class="text-tertiary">Reading</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Bento Card 1 -->
+<div class="group relative bg-surface p-8 rounded-xl flex flex-col justify-between hover:translate-y-[-4px] transition-all duration-300">
+<div>
+<p class="text-[10px] font-bold text-tertiary tracking-[0.2em] mb-4 uppercase">Typography</p>
+<h3 class="text-2xl font-bold leading-tight mb-4 group-hover:text-primary transition-colors">Scale as Structural Support: Why Manrope Works</h3>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">5 min read</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+</div>
+<!-- Bento Card 2 (Large) -->
+<div class="group relative md:col-span-1 bg-primary text-on-primary p-8 rounded-xl overflow-hidden flex flex-col justify-end min-h-[300px]">
+<div class="absolute inset-0 opacity-20">
+<img alt="Abstract texture" class="w-full h-full object-cover" data-alt="close up of textured beige paper with subtle shadows and organic grain, minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkCgTrO_vgsGIbKzTuQ__T640FW-XrItE6n8IyyphRiCnRlShGaBI8LIJ-RUJHXZLxTNh8SvNO-BD7sCBVMCtmOTPk9e3exR7WIrxqxHzZdZG4qNOW_5rzc1skvYTFyA-FzpuDkayVqyWT6xp3uLMAFqMyKg1vWMBgm3O_YZvQuz0gPJUeX0Fnh3m9qFEo0H2zUNf6f51sZL_WF6Ug93eUJe3IJsMCOzWy7ibHYw_jYUeTa2nJjy2BJpTxP6OqAwf5Kng9QfEo8IdI"/>
+</div>
+<div class="relative z-10">
+<p class="text-[10px] font-bold text-primary-fixed tracking-[0.2em] mb-4 uppercase">Next in Series</p>
+<h3 class="text-3xl font-extrabold leading-tight mb-6">The No-Line Manifesto: Defining Boundaries with Color</h3>
+<button class="flex items-center gap-2 font-bold text-sm">
+                            READ DRAFT <span class="material-symbols-outlined text-sm">north_east</span>
+</button>
+</div>
+</div>
+<!-- Bento Card 3 -->
+<div class="group relative bg-surface p-8 rounded-xl flex flex-col justify-between hover:translate-y-[-4px] transition-all duration-300">
+<div>
+<p class="text-[10px] font-bold text-tertiary tracking-[0.2em] mb-4 uppercase">Process</p>
+<h3 class="text-2xl font-bold leading-tight mb-4 group-hover:text-primary transition-colors">Mental Drafting: Before the First Pixel</h3>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">8 min read</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#f6f3ee] dark:bg-[#151512] full-width py-12 px-8 border-t border-[#ddc0b8]/15">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-[1440px] mx-auto gap-6">
+<div class="font-['Manrope'] font-bold text-[#1c1c19] dark:text-[#fcf9f4]">
+                Editorial Engineering
+            </div>
+<nav class="flex gap-8">
+<a class="font-['Inter'] text-sm tracking-wide text-[#476253] dark:text-[#ccead6] hover:text-[#9d3e1d] hover:underline transition-all" href="#">Documentation</a>
+<a class="font-['Inter'] text-sm tracking-wide text-[#476253] dark:text-[#ccead6] hover:text-[#9d3e1d] hover:underline transition-all" href="#">Changelog</a>
+<a class="font-['Inter'] text-sm tracking-wide text-[#476253] dark:text-[#ccead6] hover:text-[#9d3e1d] hover:underline transition-all" href="#">Privacy</a>
+<a class="font-['Inter'] text-sm tracking-wide text-[#476253] dark:text-[#ccead6] hover:text-[#9d3e1d] hover:underline transition-all" href="#">Support</a>
+</nav>
+<div class="font-['Inter'] text-sm tracking-wide text-[#8a726b] dark:text-[#e5e2dd]">
+                © 2024 Editorial Engineering. Built for the Analog Architect.
+            </div>
+</div>
+</footer>
+</body></html>
